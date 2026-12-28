@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="157" height="20" role="img" aria-labelledby="titre">
+  <title id="titre">macOS 14 ou version ultérieure sur Mac avec puce Apple</title>
+  <rect width="157" height="20" rx="4" fill="#30363d"/>
+  <path d="M75 0h78q4 0 4 4v12q0 4-4 4H75Z" fill="#d1f969"/>
+  <g font-family="-apple-system, system-ui, 'Segoe UI', sans-serif" font-size="11" font-weight="550" text-anchor="middle">
+    <text x="37.5" y="14" fill="#fff">macOS 14+</text>
+    <text x="116" y="14" fill="#152018">Apple Silicon</text>
+  </g>
+</svg>

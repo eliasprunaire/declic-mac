@@ -1,103 +1,87 @@
-# Déclic
+<h1 align="center">
+  <img src="docs/images/declic.svg" width="100%" alt="Déclic">
+</h1>
 
-Déclic transforme vos captures d’écran et vos vidéos en exercices. Votre proche peut cliquer au mauvais endroit, comprendre son erreur et recommencer. Il s’exerce sur des images. Ses fichiers, ses comptes et ses réglages restent intacts.
+<p align="center">
+  <strong>Transformez vos captures d’écran et vos vidéos en exercices interactifs.</strong><br>
+  Créez le guide sur Mac. Partagez un seul fichier HTML, lisible hors ligne dans un navigateur.
+</p>
 
-L’application fonctionne sur Mac avec puce Apple, à partir de macOS 14. Le lecteur HTML et le guide PDF s’ouvrent sans Déclic. Le traitement se fait sur le Mac. Déclic ne demande ni compte ni accès à l’enregistrement de l’écran.
+<p align="center">
+  <a href="#installation"><img src="docs/images/macos.svg" alt="macOS 14 ou version ultérieure sur Mac avec puce Apple"></a>
+  <a href="https://github.com/eliasprunaire/declic-mac/actions/workflows/ci.yml"><img src="https://github.com/eliasprunaire/declic-mac/actions/workflows/ci.yml/badge.svg?event=pull_request" alt="État des tests macOS sur les pull requests"></a>
+</p>
 
-## Essayez d’abord de vous tromper
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="docs/guide.md">Guide illustré</a> ·
+  <a href="docs/fonctionnement.md">Fonctionnement</a>
+</p>
 
-Ouvrez **Déclic.app** et choisissez **Essayer**. Dans le studio photo fictif Luciole, cliquez sur **Tester** à la ligne **03 · Microphone**. Lisez la correction. Reprenez à la ligne **02 · Caméra**. À la fin des cinq étapes, retrouvez les gestes pour lesquels vous avez demandé de l’aide ou fait une erreur.
+![Déclic en mode montage. Le bouton Tester de la caméra est encadré en vert. Celui du microphone est marqué comme fausse piste.](docs/images/studio.png)
 
-Pour découvrir le montage, ouvrez **Aide → Créer mon premier guide**. Le cours utilise les écrans de cette version de Déclic. Vous pouvez le quitter à tout moment. Le montage en cours reste intact.
+## Trois boutons « Tester »
 
-## Créez un exercice dans la fenêtre de montage
+Dans **Luciole**, le studio photo fictif fourni avec Déclic, vous devez lancer le test de la caméra. **Choisissez une ligne** pour lire la réponse du mode guidé.
 
-1. Choisissez **Nouveau**. Donnez un nom au guide. Le champ **Signature** est facultatif. Pour un premier essai, choisissez **Vidéo d’exercice**.
-2. Pour une vidéo, vérifiez les instants proposés. Déplacez le curseur pour ajouter une image précise avec **Garder cet instant**. Cliquez sur **Importer**.
-3. Choisissez **Depuis un texte** au-dessus des vignettes. Avec le film fourni, cliquez sur **Exemple Luciole**. Vous pouvez aussi coller ces quatre lignes.
+<details>
+<summary><strong>01 · Photos</strong></summary>
 
-```text
-Sur la ligne Caméra, cliquez sur « Tester ».
-Repérez « Mémoriser ce choix ».
-Pour garder la caméra éteinte, choisissez « Refuser ».
-Sur la ligne 02, repérez « Caméra bloquée ».
-```
+> Essayez dans le cadre vert. Vous pouvez aussi agrandir l’image.
 
-4. Sélectionnez chaque ligne de la liste de droite pour vérifier la cible. Les flèches passent d’un résultat à l’autre. Créez les étapes. **Conserver les étapes actuelles** ajoute la nouvelle séquence à la suite du montage. Si vous décochez cette option, la nouvelle séquence remplace le montage. La commande **Annuler** restaure le montage précédent.
-5. Pour ajouter une correction, ouvrez **Fausse piste**. Désignez le bouton que quelqu’un pourrait confondre avec la cible. Expliquez comment retrouver le bon bouton.
-6. Masquez les informations privées, relisez vos textes et essayez le guide avant l’export.
+</details>
 
-## Montez à la main
+<details>
+<summary><strong>02 · Caméra</strong></summary>
 
-Déposez des captures ou une vidéo sur la fenêtre. Vous pouvez aussi coller une image avec **⌘V**. Le glissement d’une vignette change sa position. Le menu de chaque étape permet de la dupliquer, de la déplacer ou de la retirer.
+> C’est le bon endroit.
 
-| Action | Utilisation |
-| --- | --- |
-| Cliquer sur la cible | Cliquez sur un texte reconnu pour préremplir la consigne. Tracez un rectangle pour un bouton sans texte. |
-| Faire glisser | Définissez le départ 1 et l’arrivée 2. La personne peut faire glisser l’élément ou toucher les deux zones dans l’ordre. |
-| Lire et continuer | Présentez un résultat ou une explication sans demander de trouver une cible. |
+À l’étape suivante, repérez le nom de l’application qui demande l’accès à la caméra.
 
-Avec **Enchaîner**, une nouvelle cible vous fait passer à l’étape suivante. Pour un glissement, placez aussi l’arrivée. Pour déplacer une zone, faites-la glisser. Les poignées permettent de la redimensionner. Après un clic sur l’image, les flèches déplacent la zone active d’un pixel et **⇧** multiplie le pas par dix.
+</details>
 
-## Choisissez le fichier à transmettre
+<details>
+<summary><strong>03 · Microphone</strong></summary>
 
-| Fichier | Contenu et usage |
-| --- | --- |
-| **HTML** | Un seul fichier avec le lecteur et les images. Ouvrez-le dans un navigateur. Le mode **Guidé** affiche les repères. **Sans indice** les cache jusqu’à la demande d’aide. La progression disparaît à la fermeture. |
-| **PDF** | Une page A4 paysage par étape, avec l’image entière, le détail du geste et la correction éventuelle. Utile si la messagerie ne permet pas de lancer un fichier HTML. |
-| **.declic** | Projet modifiable à garder pour vous. Il contient les images avant masquage et le texte reconnu. La vidéo complète n’est pas requise pour le rouvrir. |
+> Le bouton de la ligne 03 teste le microphone. Remontez à la ligne Caméra, juste au-dessus.
 
-### Vérifiez les informations privées
+![Dans le lecteur, un clic sur le bouton du microphone affiche la correction sous la capture. La personne peut réessayer.](docs/images/explication.png)
 
-Déclic suggère des masques pour certaines adresses, certains numéros et d’autres mentions reconnues. Ces suggestions sont imparfaites. Vérifiez chaque image, notamment les onglets, les notifications, les visages et les noms de compte.
+</details>
 
-**⌘F** recherche les lignes de texte reconnues sur plusieurs images. Vous pouvez masquer toutes les lignes trouvées. La recherche exclut chaque ligne qui touche un masque, même si une partie reste visible. Vérifiez ces lignes à l’écran. Pour un élément fixe, tracez un masque puis choisissez **Même zone sur toutes les étapes**.
+La ligne **Microphone** illustre la fonction **Fausse piste**. Vous anticipez une erreur précise et écrivez la correction. Votre proche peut se tromper, comprendre pourquoi et réessayer sur l’image, sans changer ses réglages.
 
-Dans le HTML et le PDF, les masques remplacent les pixels avant la création du fichier. Les instructions, les corrections, le titre et la signature sont transmis tels que vous les avez écrits. Vérifiez-les aussi. Si une même capture est réutilisée avec des masques différents, l’export le signale. Contrôlez séparément les captures importées plusieurs fois.
+- **Au montage**, choisissez les instants utiles d’une vidéo ou déposez des captures. Déclic peut [repérer les boutons cités dans vos consignes](docs/guide.md#2-placer-les-cibles).
+- **Dans le navigateur**, la personne clique ou fait glisser un élément. Elle peut cacher les indices et reprendre uniquement les gestes difficiles.
+- **Sur papier**, le PDF présente chaque étape sur une page A4 avec un agrandissement du geste.
 
-## Raccourcis
+## Installation
 
-| Montage | Commande |
-| --- | --- |
-| Nouveau, ouvrir, importer | ⌘N, ⌘O, ⌘I |
-| Enregistrer, enregistrer sous | ⌘S, ⇧⌘S |
-| Essayer, exporter | ⌘Entrée, ⌘E |
-| Créer à partir d’un texte, rechercher | ⇧⌘T, ⌘F |
-| Cible, fausse piste, masque | C, F, M |
-| Ignorer le texte reconnu | ⌥ et clic |
-| Annuler, rétablir, dupliquer | ⌘Z, ⇧⌘Z, ⌘D |
-| Agrandir, déplacer l’image agrandie | Z, puis Espace et glisser |
+Seule la personne qui prépare le guide a besoin de Déclic. L’application traite les images sur le Mac, sans compte ni autorisation d’enregistrer l’écran.
 
-Dans le lecteur, **?** affiche un indice, **Z** agrandit, **←** revient à l’étape précédente et **Entrée** permet de continuer au clavier. Le sommaire sert à reprendre une étape. Le bouton de lecture à voix haute apparaît si le navigateur expose une voix française locale.
+Pour compiler Déclic, il faut un **Mac avec puce Apple sous macOS 14 ou ultérieur**, les outils de développement d’Apple et Node.js.
 
-## Formats et limites
-
-- Vidéos locales MP4, MOV et M4V que le Mac sait décoder. Pour les pauses, Déclic étudie jusqu’à quatre images par seconde, avec un maximum de 720 images analysées et 32 instants proposés par film. Vérifiez les changements brefs.
-- Images PNG, JPEG, HEIC, HEIF, WebP, TIFF et BMP, selon les codecs du Mac. Déclic ramène le grand côté à 2 560 pixels au maximum. Il aplatit la transparence sur fond blanc. Les images volumineuses peuvent être recompressées en JPEG.
-- La reconnaissance locale lit le français et l’anglais. La première lecture peut prendre une trentaine de secondes. Si une ligne est absente, tracez sa cible à la main.
-- Un projet contient jusqu’à 80 étapes. Le fichier du projet est limité à 120 Mio. Pour une longue procédure, préparez plusieurs exercices courts.
-- Enregistrez le projet avant de quitter. Une confirmation protège les modifications lors d’une fermeture normale. Déclic ne conserve pas de copie de secours après un arrêt brutal.
-
-## Construire et vérifier
-
-Sur un Mac avec puce Apple, utilisez les outils de développement d’Apple et Node.js. La construction fabrique le tutoriel à partir de la fenêtre réelle de l’application de test. Elle demande une session graphique ouverte. Aucun paquet tiers à télécharger.
+[Téléchargez les sources](https://github.com/eliasprunaire/declic-mac/archive/refs/heads/main.zip) et décompressez-les. Ouvrez un terminal dans le dossier du [Makefile](Makefile). Gardez votre session graphique ouverte pendant la création du tutoriel.
 
 ```sh
 make app
 ```
 
-L’application signée localement se trouve dans `.build/Déclic.app`. Cette signature permet de tester la construction sur votre Mac. Cette version ne fournit pas de binaire notarié par Apple.
-
-Pour vérifier les formats, les gestes, les fichiers de sortie et le code, la suite complète utilise aussi les commandes `oxlint` et `oxfmt`.
-
 ```sh
-make verify
+open ".build/Déclic.app"
 ```
 
-Les contrôles écrivent leurs résultats dans `.build/controls/`. Les destinations du sélecteur d’enregistrement sont fournies par le test. Le lecteur autonome est rouvert dans une fenêtre WebKit séparée. Les essais de petite largeur reproduisent la taille d’affichage dans WebKit sur Mac.
+L’application est signée localement. Le dépôt ne fournit pas de version notariée par Apple.
 
-### Origine de la démonstration
+À l’ouverture, cliquez sur **Essayer** pour parcourir les cinq étapes de Luciole. Pour créer votre propre exercice, choisissez **Aide → Créer mon premier guide**.
 
-Luciole est un studio photo fictif. Le programme `Tools/Demo.swift` dessine les trois écrans, le paysage et les mouvements du pointeur, puis crée une vidéo muette de vingt secondes dans `.build/`. Il ne lit aucun enregistrement personnel et n’utilise ni caméra ni microphone. Le projet de démonstration est généré localement à partir de cette vidéo.
+> [!IMPORTANT]
+> **Partagez le HTML ou le PDF. Gardez le projet `.declic` privé.** Il contient les images avant masquage et le texte reconnu. [Vérifier le guide avant l’envoi](docs/guide.md#avant-lenvoi).
 
-Git ignore les projets `.declic`, les vidéos MP4, MOV et M4V et le dossier `.build/`. La vérification des contributions refuse les projets modifiables et les vidéos suivis. Elle exécute les tests et construit l’application sans publier les fichiers générés.
+---
+
+<p align="center">
+  <a href="docs/guide.md#raccourcis">Raccourcis</a> ·
+  <a href="docs/fonctionnement.md#contribuer">Contribuer</a> ·
+  <a href="https://github.com/eliasprunaire/declic-mac/issues/new">Signaler un problème</a>
+</p>
