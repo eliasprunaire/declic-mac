@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="216" viewBox="0 0 1200 216" role="img" aria-labelledby="titre">
+  <title id="titre">Déclic</title>
+  <defs>
+    <linearGradient id="fond" x2="1" y2="0.35">
+      <stop stop-color="#1b2725"/>
+      <stop offset=".48" stop-color="#141815"/>
+      <stop offset="1" stop-color="#222d20"/>
+    </linearGradient>
+    <linearGradient id="ciel" x2="0" y2="1">
+      <stop stop-color="#142d50"/>
+      <stop offset=".67" stop-color="#e39978"/>
+      <stop offset="1" stop-color="#f8c685"/>
+    </linearGradient>
+    <linearGradient id="citron" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#efffa4"/>
+      <stop offset=".47" stop-color="#d0f863"/>
+      <stop offset="1" stop-color="#afdf38"/>
+    </linearGradient>
+    <pattern id="points" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="8" r="1" fill="#e1ffb5" opacity=".14"/>
+    </pattern>
+    <clipPath id="cadre"><rect width="1200" height="216" rx="26"/></clipPath>
+    <clipPath id="photo"><rect width="152" height="97" rx="9"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="1200" height="216" fill="url(#fond)"/>
+    <rect width="1200" height="216" fill="url(#points)"/>
+
+    <!-- Les trois captures de Luciole -->
+    <g transform="translate(103 56) rotate(-6 76 48)">
+      <rect x="-37" y="-13" width="152" height="97" rx="12" transform="rotate(-11 40 36)" fill="#26342f" stroke="#516052" stroke-width="2"/>
+      <rect x="-19" y="-7" width="152" height="97" rx="12" transform="rotate(-5 57 41)" fill="#37463e" stroke="#7f8e79" stroke-width="2"/>
+      <rect x="-3" y="-3" width="158" height="103" rx="12" fill="#f3f1e7"/>
+      <g clip-path="url(#photo)">
+        <rect width="152" height="97" fill="url(#ciel)"/>
+        <circle cx="98" cy="40" r="26" fill="#ffda91" opacity=".22"/>
+        <circle cx="98" cy="40" r="18" fill="#ffe198"/>
+        <path d="M0 56 48 32 91 61 152 24V97H0Z" fill="#9d6d77"/>
+        <path d="M0 37 40 52 68 67 135 38 152 44V97H0Z" fill="#414f72"/>
+        <path d="M0 56 47 69 152 61V97H0Z" fill="#315672"/>
+        <path d="M0 65 152 65 152 72 0 72Z" fill="#eb9d79"/>
+        <path d="M91 67h22m-19 4h13m-21 4h18m-4 4h9m-19 4h13" stroke="#ffda83" stroke-width="2" stroke-linecap="round"/>
+        <path d="M0 48 38 63 18 67 72 97H0ZM152 49 116 64 135 68 100 97H152Z" fill="#0b2d3f"/>
+        <path d="M58 62v17H46Z" fill="#fac287"/>
+        <path d="M60 62v17h14Z" fill="#fff2cd"/>
+        <path d="M43 81h34l-6 4H49Z" fill="#102c3b"/>
+        <path d="M33 12l1.5 5.5L40 19l-5.5 1.5L33 26l-1.5-5.5L26 19l5.5-1.5ZM125 12l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="#ffe7ad"/>
+      </g>
+    </g>
+
+    <!-- Le trajet du pointeur et la cible du montage -->
+    <g fill="none" stroke="#cafa79" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round">
+      <path d="M276 101c48-55 82-45 99 5" opacity=".66"/>
+      <path d="M844 122c31 40 77 40 100-4" opacity=".66"/>
+    </g>
+    <g transform="translate(955 69)">
+      <rect width="154" height="78" rx="12" fill="#376238" fill-opacity=".26" stroke="#d1f969" stroke-width="3"/>
+      <g fill="#d1f969" stroke="#131d16" stroke-width="2">
+        <rect x="-6" y="-6" width="12" height="12" rx="2"/>
+        <rect x="148" y="-6" width="12" height="12" rx="2"/>
+        <rect x="-6" y="72" width="12" height="12" rx="2"/>
+        <rect x="148" y="72" width="12" height="12" rx="2"/>
+      </g>
+      <path d="m55 39 14 14 29-30" fill="none" stroke="#d1f969" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+      <path d="m124 47 52 23-22 8 15 24-12 7-14-25-13 18Z" fill="#fafbef" stroke="#131d16" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Le même pointeur que dans la barre d’outils de Déclic -->
+    <g transform="translate(399 51) scale(2.59)">
+      <rect width="44" height="44" rx="12" fill="url(#citron)"/>
+      <g stroke="#152018" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke-width="2.8" d="M16 15.5 35 23l-8.3 3.5-3.3 8.3Z" fill="#152018"/>
+        <path stroke-width="3.1" d="m8.8 8.9 3.1 3.2M18.5 6v4.1M6.2 18.6h4m12.9-6.1 3.2-3.1M12 23l-3 3"/>
+      </g>
+    </g>
+    <text x="538" y="144" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="101" letter-spacing="-3.2" fill="#f8faf2">Déclic</text>
+  </g>
+</svg>
