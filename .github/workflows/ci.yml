@@ -1,0 +1,43 @@
+name: Déclic
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: declic-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verification:
+    name: Tests et application macOS
+    runs-on: macos-26
+    timeout-minutes: 9
+    steps:
+      - name: Lire les sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Vérifier que les projets modifiables et les vidéos restent hors du dépôt
+        shell: bash
+        run: |
+          fichiers=$(git ls-files -- ':(icase)*.declic' ':(icase)*.mp4' ':(icase)*.mov' ':(icase)*.m4v')
+          if [[ -n "$fichiers" ]]; then
+            echo "::error::Retirez les projets modifiables et les vidéos de la livraison."
+            exit 1
+          fi
+          git check-ignore -q --no-index exemple.declic
+          git check-ignore -q --no-index dossier/exemple.DECLIC
+          git check-ignore -q --no-index source/film.MP4
+          git check-ignore -q --no-index source/film.mov
+          git check-ignore -q --no-index source/film.m4v
+
+      - name: Tester les gestes et construire l’application
+        run: make test app
+
+      - name: Contrôler les fichiers autonomes et le contenu de l’application
+        run: node Tests/distribution.mjs
