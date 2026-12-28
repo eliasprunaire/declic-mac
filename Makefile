@@ -1,6 +1,8 @@
 APP := .build/Déclic.app/Contents
 SUITE := .build/Recette.app/Contents
-SWIFT := swiftc -parse-as-library -target arm64-apple-macosx14.0 -warnings-as-errors
+SWIFTC := swiftc -parse-as-library -warnings-as-errors
+# Les outils et les tests s’exécutent sur le Mac de compilation. Déclic cible toujours les puces Apple.
+SWIFT := $(SWIFTC) -target $(shell uname -m)-apple-macosx14.0
 MEDIA := Core/Media.swift Core/Scenes.swift
 CORE := $(wildcard Core/*.swift)
 SOURCES := $(wildcard App/*.swift) $(CORE)
@@ -8,6 +10,7 @@ WEB := $(wildcard Web/*) Assets/exercice.mjs Tools/assemble.mjs
 
 .PHONY: app test unit integration lint verify
 app: .build/signed
+	lipo -verify_arch arm64 "$(APP)/MacOS/Declic"
 	codesign --verify --deep --strict --verbose=2 ".build/Déclic.app"
 	plutil -lint "$(APP)/Info.plist"
 
@@ -31,7 +34,7 @@ app: .build/signed
 	iconutil -c icns .build/Declic.iconset -o $@
 
 .build/Declic: $(SOURCES) | .build
-	$(SWIFT) -O $^ -o $@
+	$(SWIFTC) -target arm64-apple-macosx14.0 -O $^ -o $@
 
 .build/signed: .build/Declic .build/Declic.icns .build/photos.json .build/tour-ok App/Info.plist $(WEB) Makefile
 	mkdir -p "$(APP)/MacOS" "$(APP)/Resources"

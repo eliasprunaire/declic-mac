@@ -14,7 +14,7 @@ concurrency:
 jobs:
   verification:
     name: Tests et application macOS
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 9
     steps:
       - name: Lire les sources
