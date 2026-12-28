@@ -67,6 +67,16 @@ final class Circuit {
         try await run(String(contentsOfFile: "Tests/interactions.js", encoding: .utf8))
     }
 
+    private func checkFirstDetail(_ label: String) async throws {
+        try await check(
+            """
+            $('#detail img')?.naturalWidth===1920 && $('#detail img').src===$('#image').src &&
+            $('#detail .crop-frame').clientWidth>55 &&
+            Math.abs($('#detail .crop-frame').getBoundingClientRect().left+$('#detail .crop-frame').clientWidth/2-
+              $('#detail').getBoundingClientRect().left-$('#detail').clientWidth/2)<2
+            """, label)
+    }
+
     func editor() async throws {
         try await paint()
         try await check("document.body.dataset.ready==='true'", "Démarrage complet")
@@ -77,8 +87,9 @@ final class Circuit {
         try await check(
             "getComputedStyle($('.modes [aria-pressed=true]')).backgroundColor!=='rgba(0, 0, 0, 0)'",
             "Outil actif identifiable")
-        for (w, h) in [(980, 650), (930, 625), (1152, 768), (1280, 800), (1440, 900)] {
+        for (w, h) in [(980, 650), (930, 625), (1152, 768), (1280, 800), (1440, 768), (1550, 700), (1440, 900)] {
             try await resize(w, h)
+            try await checkFirstDetail("Détail décodé et centré à \(w) × \(h)")
             try await check(
                 "$('.caption').getBoundingClientRect().bottom<=$('#track').getBoundingClientRect().top+$('#track').clientHeight+1",
                 "Légendes entières à \(w) × \(h)")
@@ -304,14 +315,9 @@ final class Circuit {
     func runAll() async throws {
         try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
         try await helper()
+        try await run("await initialized")
         try await paint()
-        try await check(
-            """
-            $('#detail img')?.naturalWidth===1920 && $('#detail img').src===$('#image').src &&
-            $('#detail .crop-frame').clientWidth>55 &&
-            Math.abs($('#detail .crop-frame').getBoundingClientRect().left+$('#detail .crop-frame').clientWidth/2-
-              $('#detail').getBoundingClientRect().left-$('#detail').clientWidth/2)<2
-            """, "Le premier détail est décodé et centré avant tout changement d’étape")
+        try await checkFirstDetail("Le premier détail est décodé et centré avant tout changement d’étape")
         try await snapshot("ouverture")
         try await regressions()
         try await volume()

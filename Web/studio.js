@@ -257,15 +257,23 @@ function showCrop() {
   // Le détail et le montage affichent la même source. Le recadrage reste valide
   // lorsque le premier décodage de WebKit se termine après la mise en page.
   const source = imageOf(s)
-  const scale = Math.max(
-    W / source.w,
-    H / source.h,
-    Math.min(1 / 0.66, W / (b.w * source.w * 1.7), H / (b.h * source.h * 2))
+  const cx = (b.x + b.w / 2) * source.w,
+    cy = (b.y + b.h / 2) * source.h
+  const bw = b.w * source.w,
+    bh = b.h * source.h
+  // Près d’un bord, agrandir le détail au lieu de décaler la cible.
+  // Garder le cadre entier, avec quatre pixels libres de chaque côté.
+  const fill = Math.max(W / (2 * Math.min(cx, source.w - cx)), H / (2 * Math.min(cy, source.h - cy)))
+  const scale = Math.min(
+    1 / 0.66,
+    (W - 8) / bw,
+    (H - 8) / bh,
+    Math.max(fill, Math.min(W / (bw * 1.7), H / (bh * 2)))
   )
   const w = source.w * scale,
     h = source.h * scale
-  const x = D.clamp(W / 2 - (b.x + b.w / 2) * w, W - w, 0),
-    y = D.clamp(H / 2 - (b.y + b.h / 2) * h, H - h, 0)
+  const x = W / 2 - cx * scale,
+    y = H / 2 - cy * scale
   if (!preview.firstElementChild) {
     preview.innerHTML = '<span class="crop-image"><img alt="" draggable="false"><span></span></span>'
     $('img', preview).src = source.data
