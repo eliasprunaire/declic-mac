@@ -24,7 +24,11 @@ window.ExerciseTest = {
     if (!node || !node.closest('.l-image')) throw new Error('Clic en dehors de l’image')
     node.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1, clientX, clientY }))
   },
+  async readerReady() {
+    await this.until(() => document.querySelector('.l-stage[aria-busy="false"] .l-image img')?.naturalWidth)
+  },
   async hit() {
+    await this.readerReady()
     const n = document.querySelector('.l-target')
     const r = n.getBoundingClientRect()
     const x = r.left + r.width / 2,

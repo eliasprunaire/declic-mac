@@ -232,9 +232,16 @@ extension Circuit {
         try await check(
             "!$('.l-target')&&$('[data-r=advance]').textContent==='Terminer'",
             "Une étape de lecture sans cible reste possible")
+        try await check(
+            "$('.l-image img').naturalWidth>0 || $('[data-r=advance]').disabled",
+            "Terminer reste inactif tant que l’image est absente")
         try await run(
-            "ExerciseTest.click('[data-r=advance]');await ExerciseTest.until(()=>$('.l-conclusion'));ExerciseTest.click('[data-r=exit]')"
-        )
+            """
+            await ExerciseTest.readerReady()
+            ExerciseTest.click('[data-r=advance]')
+            await ExerciseTest.until(()=>$('.l-conclusion'))
+            ExerciseTest.click('[data-r=exit]')
+            """)
         let destination = app.bridge.chooseDestination
         app.bridge.chooseDestination = { _, _ in nil }
         try await run("await Studio.dispatch('saveAs')")

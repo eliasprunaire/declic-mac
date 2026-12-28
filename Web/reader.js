@@ -225,11 +225,19 @@ globalThis.Lecteur = (() => {
       drawing = get('.l-image')
       image = get('.l-image img')
       target = get('.l-image button.l-target')
-      image.onload = () => {
-        ready = true
+      const stage = get('.l-stage')
+      const advance = get('[data-r="advance"], [data-r="assisted"]')
+      const syncImage = () => {
+        if (!root.contains(stage)) return
+        ready = image.complete && image.naturalWidth > 0
+        stage.setAttribute('aria-busy', String(!ready))
+        if (advance) advance.disabled = !ready
         layout()
       }
+      image.onload = syncImage
       image.onerror = () => {
+        if (!root.contains(stage)) return
+        stage.setAttribute('aria-busy', 'false')
         feedback('L’image n’a pas pu être ouverte. Utilisez le sommaire pour continuer.', true)
       }
       image.src = src.data
@@ -238,9 +246,8 @@ globalThis.Lecteur = (() => {
         get('.l-mobile-image i').style.cssText = pos(s.target)
         get('.l-mobile-focus').hidden = zoom
       }
-      if (image.complete && image.naturalWidth) ready = true
       observer.observe(fitted)
-      layout()
+      syncImage()
       if (get('.l-main')) get('.l-main').scrollTop = 0
     }
     function layout() {

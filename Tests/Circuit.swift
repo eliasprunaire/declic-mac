@@ -2,6 +2,14 @@ import Cocoa
 import PDFKit
 import WebKit
 
+// Garder les dimensions du scénario même si l’écran de la machine est plus petit.
+@MainActor
+final class TestWindow: NSWindow {
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect {
+        frameRect
+    }
+}
+
 @MainActor
 final class Circuit {
     let app: Application
@@ -49,6 +57,9 @@ final class Circuit {
     func resize(_ width: Int, _ height: Int) async throws {
         app.window.setContentSize(NSSize(width: width, height: height))
         try await paint()
+        try await check(
+            "innerWidth===\(width) && innerHeight===\(height)",
+            "Dimensions réelles dans WebKit · \(width) × \(height)")
     }
 
     func snapshot(_ name: String, scale: Double = 0.5) async throws {
@@ -305,7 +316,7 @@ final class Circuit {
                     "document.querySelector('[data-r=assisted]')?.textContent.includes('compris')",
                     "Démonstration distincte du zoom manuel")
                 try await run(
-                    "ExerciseTest.click('[data-r=assisted]');await ExerciseTest.until(()=>document.querySelector('.l-count strong').textContent==='02')"
+                    "await ExerciseTest.readerReady();ExerciseTest.click('[data-r=assisted]');await ExerciseTest.until(()=>document.querySelector('.l-count strong').textContent==='02')"
                 )
                 try await run("ExerciseTest.click('[data-r=plan]');ExerciseTest.click('[data-r=restart]')")
             }
@@ -317,7 +328,7 @@ final class Circuit {
         try await check(
             "document.querySelector('.l-mobile-focus')?.hidden!==false", "Aucun détail ne révèle la cible sans indice"
         )
-        try await run("ExerciseTest.tap(.08,.51);ExerciseTest.click('[data-r=show]')")
+        try await run("await ExerciseTest.readerReady();ExerciseTest.tap(.08,.51);ExerciseTest.click('[data-r=show]')")
         try await check("document.querySelector('.l-target').classList.contains('revealed')", "Indice à la demande")
         try await run("for(let i=0;i<5;i++)await ExerciseTest.hit()")
         try await check(
@@ -329,7 +340,7 @@ final class Circuit {
             "await ExerciseTest.hit();ExerciseTest.click('[data-r=restart]');ExerciseTest.click('[data-r=plan]');ExerciseTest.click('[data-step=\"3\"]')"
         )
         try await check("document.querySelector('.l-count strong').textContent==='04'", "Sommaire accessible")
-        try await run("ExerciseTest.tap(.614,.696)")
+        try await run("await ExerciseTest.readerReady();ExerciseTest.tap(.614,.696)")
         try await check(
             "document.querySelector('.l-reply').textContent.includes('Autoriser')",
             "Explication propre au choix confondu")

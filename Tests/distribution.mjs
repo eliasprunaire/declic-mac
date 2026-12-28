@@ -1,12 +1,23 @@
 // Relire les publications sur disque, indépendamment de la fenêtre ayant effectué les exports.
 import assert from 'node:assert/strict'
-import { readFileSync as file } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { readFileSync as file, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { Script } from 'node:vm'
 import '../Web/model.js'
 const build = process.argv[2] || '.build/Déclic.app'
 const output = process.argv[3] || '.build/controls'
 const bundle = join(build, 'Contents/Resources')
+// Un module Intel seul imposerait Rosetta même si le programme principal est en ARM64.
+const binaries = readdirSync(build, { recursive: true }).filter((name) =>
+  execFileSync('/usr/bin/file', ['-b', join(build, name)], { encoding: 'utf8' }).startsWith('Mach-O')
+)
+assert.ok(binaries.includes('Contents/MacOS/Declic'))
+for (const name of binaries) {
+  const result = spawnSync('/usr/bin/lipo', [join(build, name), '-verify_arch', 'arm64'])
+  assert.equal(result.status, 0, `Composant sans version Apple Silicon · ${name}`)
+}
+console.log('OK · Tous les binaires de Déclic prennent en charge Apple Silicon')
 const utf8 = (name) => file(name, 'utf8')
 const checkRead = (path, expected, expectedImages) => {
   const raw = utf8(path)

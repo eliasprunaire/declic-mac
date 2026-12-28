@@ -20,10 +20,13 @@ final class Application: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         size.width = min(1490, max(960, size.width - 80))
         size.height = min(970, max(650, size.height - 70))
         #if CONTROLES
+            typealias StudioWindow = TestWindow
             size = CGSize(width: 1440, height: 900)
+        #else
+            typealias StudioWindow = NSWindow
         #endif
         let configFrame = NSRect(origin: .zero, size: size)
-        window = NSWindow(
+        window = StudioWindow(
             contentRect: configFrame,
             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             backing: .buffered, defer: false)
