@@ -120,7 +120,9 @@ final class Circuit {
     }
 
     func documents() async throws -> URL {
-        let folder = out
+        // Un fichier d’une exécution antérieure ne doit jamais pouvoir valider cet export.
+        let folder = out.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
         app.bridge.chooseDestination = { panel, _ in
             let ext = (panel.nameFieldStringValue as NSString).pathExtension
             guard ["pdf", "declic", "html"].contains(ext) else { return nil }
@@ -130,14 +132,17 @@ final class Circuit {
             "await Studio.dispatch('saveAs');await ExerciseTest.exportAs('html');await ExerciseTest.exportAs('pdf')")
         try await check(
             "!isExample&&!dirty&&$('#example-tag').hidden", "Une copie enregistrée devient un projet personnel")
-        let html = out.appendingPathComponent("Luciole.html")
-        let pdf = out.appendingPathComponent("Luciole.pdf")
-        let project = out.appendingPathComponent("Luciole.declic")
+        let html = folder.appendingPathComponent("Luciole.html")
+        let pdf = folder.appendingPathComponent("Luciole.pdf")
+        let project = folder.appendingPathComponent("Luciole.declic")
         guard let printFile = PDFDocument(url: pdf), printFile.pageCount == 5,
             printFile.string?.contains("Luciole") == true,
             (try Data(contentsOf: html)).count > 100000, (try Data(contentsOf: project)).count > 100000
         else {
             throw Failure("Exports incomplets")
+        }
+        for file in [html, pdf, project] {
+            try Data(contentsOf: file).write(to: out.appendingPathComponent(file.lastPathComponent), options: .atomic)
         }
         checks += 3
         print("OK · trois vrais fichiers après sélection simulée de la destination")

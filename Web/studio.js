@@ -7,7 +7,10 @@ const call = (op, args = {}) => window.webkit.messageHandlers.declic.postMessage
 const id = () =>
   crypto.randomUUID?.() ||
   Array.from(crypto.getRandomValues(new Uint32Array(4)), (x) => x.toString(36)).join('')
-const fmt = (n) => `${pad(Math.floor(n / 60))}:${pad(Math.floor(n) % 60)},${Math.floor(n * 10) % 10}`
+const fmt = (n) => {
+  const ticks = Math.round(n * 100)
+  return `${pad(Math.floor(ticks / 6000))}:${pad(Math.floor(ticks / 100) % 60)},${pad(ticks % 100)}`
+}
 const field = (s, v) => {
   if (s) s.textContent = v
 }

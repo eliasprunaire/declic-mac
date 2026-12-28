@@ -292,13 +292,20 @@ struct Demo {
         cg.translateBy(x: 0, y: CGFloat(height))
         cg.scaleBy(x: 1, y: -1)
         let art = Drawing(cg: cg)
-        let start = step == 0 ? 4.0 : (step == 1 ? 10.1 : 13.0)
-        let t = CGFloat(max(0, min(1, (seconds - start) / 1.5)))
-        let d = t * t * (3 - 2 * t)
+        func movement(from start: Double) -> CGFloat {
+            let t = CGFloat(max(0, min(1, (seconds - start) / 1.5)))
+            return t * t * (3 - 2 * t)
+        }
         switch step {
-        case 0: art.pointer(1540 + d * 247, 936 - d * 232, pulse: seconds >= 5.6)
-        case 1: art.pointer(1787 - d * 915, 704 + d * 59, pulse: seconds >= 12)
-        default: art.pointer(872 + d * 662, 763 - d * 27, pulse: false)
+        case 0:
+            let d = movement(from: 4.0)
+            art.pointer(1540 + d * 247, 936 - d * 232, pulse: seconds >= 5.6)
+        case 1:
+            let d = movement(from: 10.1)
+            art.pointer(1787 - d * 915, 704 + d * 59, pulse: seconds >= 12)
+        default:
+            let d = movement(from: 13.0)
+            art.pointer(872 + d * 662, 763 - d * 27, pulse: false)
         }
     }
 

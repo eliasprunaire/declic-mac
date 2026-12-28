@@ -302,6 +302,7 @@ globalThis.Lecteur = (() => {
             top: ry + 'px'
           })
         }
+        target.tabIndex = focus ? 0 : -1
         target.classList.toggle('revealed', !!focus)
         target.classList.toggle('assist', hint)
         target.classList.toggle('leftward', !s.drop && t.x + t.w > 0.88)
@@ -369,12 +370,12 @@ globalThis.Lecteur = (() => {
         y = (event.clientY - r.top) / r.height
       const { target: t, trap, drop } = current()
       if (drop) {
-        const hit = (area) => near(area, x, y, event, r)
-        if (armed && hit(drop)) {
+        const zone = moveZone(x, y, event, r)
+        if (armed && zone === drop) {
           good()
           return
         }
-        if (hit(t)) {
+        if (zone === t) {
           armed = true
           drawing.classList.add('armed')
           feedback(
@@ -403,17 +404,22 @@ globalThis.Lecteur = (() => {
       if (inside({ x: t.x - dx, y: t.y - dy, w: t.w + 2 * dx, h: t.h + 2 * dy }, x, y)) good()
       else miss(x, y)
     }
-    function near(area, x, y, event, r) {
-      if (inside(area, x, y)) return true
-      const trap = current().trap
-      if (trap && inside(trap.box, x, y)) return false
-      const px = event.pointerType === 'touch' ? 12 : 3
-      return (
-        x >= area.x - px / r.width &&
-        x <= area.x + area.w + px / r.width &&
-        y >= area.y - px / r.height &&
-        y <= area.y + area.h + px / r.height
-      )
+    function moveZone(x, y, event, r) {
+      const { target, drop, trap } = current()
+      if (inside(target, x, y)) return target
+      if (inside(drop, x, y)) return drop
+      if (trap && inside(trap.box, x, y)) return null
+      // Une position appartient à une seule zone, même quand les marges se croisent.
+      const distance = (area) =>
+        Math.max(
+          Math.max(area.x - x, x - area.x - area.w) * r.width,
+          Math.max(area.y - y, y - area.y - area.h) * r.height
+        )
+      const start = distance(target)
+      const end = distance(drop)
+      const margin = event.pointerType === 'touch' ? 12 : 3
+      if (Math.min(start, end) > margin || start === end) return null
+      return start < end ? target : drop
     }
     function beginMove(e) {
       if (!ready || blocked || !current().drop || e.button !== 0 || !e.target.closest('.l-image'))
@@ -422,7 +428,7 @@ globalThis.Lecteur = (() => {
         t = current().target
       const x = (e.clientX - r.left) / r.width,
         y = (e.clientY - r.top) / r.height
-      if (!near(t, x, y, e, r)) return false
+      if (moveZone(x, y, e, r) !== t) return false
       carrying = { id: e.pointerId, x: e.clientX, y: e.clientY, r }
       return true
     }
@@ -465,7 +471,7 @@ globalThis.Lecteur = (() => {
       if (e.type === 'pointercancel') return
       const x = (e.clientX - r.left) / r.width,
         y = (e.clientY - r.top) / r.height
-      if (near(current().drop, x, y, e, r)) good()
+      if (moveZone(x, y, e, r) === current().drop) good()
       else miss(x, y)
     }
     function reveal() {

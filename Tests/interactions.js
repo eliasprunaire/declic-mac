@@ -46,9 +46,17 @@ window.ExerciseTest = {
     if (img) await img.decode()
   },
   async exportAs(format) {
+    const notice = document.querySelector('#toast')
+    notice.hidden = true
     const job = window.Studio.dispatch('export')
     this.click('#make-' + format)
     await job
+    if (
+      notice.hidden ||
+      notice.classList.contains('error') ||
+      !notice.textContent.includes('.' + format + ' · ')
+    )
+      throw new Error('Export non confirmé pour le format ' + format)
   },
   async maskProof() {
     const step = current()

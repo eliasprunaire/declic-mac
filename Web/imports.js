@@ -99,6 +99,8 @@ async function chooseFrames(file, scan) {
     previewGeneration = 0,
     seekTimer,
     movieError = false
+  // Même unité que la demande d’image à AVFoundation dans Media.video.
+  const sameInstant = (f) => Math.round(f.time * 60000) === Math.round(time * 60000)
   const picker = modal(
     `${titleRow('Choisissez les instants à garder')}
      <div class="video-info"><span>${esc(file.name)}</span><span>${fmt(scan.duration)} · ${count(scan.samples, 'image analysée', 'images analysées')}</span></div>
@@ -131,8 +133,7 @@ async function chooseFrames(file, scan) {
         const n = frames.filter((f) => f.selected).length
         field($('#selected-count'), count(n, 'instant sélectionné', 'instants sélectionnés'))
         $('#use-selected').disabled = !n
-        $('#keep').disabled =
-          pending || movieError || frames.some((f) => f.selected && Math.abs(f.time - time) < 0.05)
+        $('#keep').disabled = pending || movieError || frames.some((f) => f.selected && sameInstant(f))
         field($('#all'), n === frames.length ? 'Tout décocher' : 'Tout cocher')
         field($('#clock'), fmt(time))
         $('#ticks').innerHTML = frames
@@ -142,7 +143,7 @@ async function chooseFrames(file, scan) {
           )
           .join('')
         $$('.cut-item', row).forEach((item, i) => {
-          item.classList.toggle('here', Math.abs(frames[i].time - time) < 0.05)
+          item.classList.toggle('here', sameInstant(frames[i]))
           $('input', item).checked = frames[i].selected
         })
       }
@@ -161,7 +162,7 @@ async function chooseFrames(file, scan) {
         time = D.clamp(next, 0, max)
         seek.value = time
         const generation = ++previewGeneration
-        const exact = frames.find((f) => Math.abs(f.time - time) < 0.015)
+        const exact = frames.find(sameInstant)
         clearTimeout(seekTimer)
         pending = !exact
         movieError = false
@@ -214,7 +215,7 @@ async function chooseFrames(file, scan) {
       }
       $('#keep').onclick = () => {
         if (movieError || pending) return
-        const match = frames.find((f) => Math.abs(f.time - time) < 0.05)
+        const match = frames.find(sameInstant)
         if (match) match.selected = true
         else {
           if (frames.length >= D.maxSteps) {

@@ -147,9 +147,18 @@ globalThis.scriptDialog = async function () {
           field(error, e.message)
           error.hidden = false
         }
-        selections = rows.map((r, n) =>
-          old[n]?.title === r.title && selections[n] < r.options.length ? selections[n] : 0
-        )
+        // Le classement peut changer. Le moteur conserve le rectangle de chaque mot reconnu.
+        const previous = new Map()
+        old.forEach(({ title, options }, n) => {
+          if (!previous.has(title)) previous.set(title, [])
+          previous.get(title).push(options[selections[n]])
+        })
+        selections = rows.map(({ title, options }) => {
+          const pick = previous.get(title)?.shift()
+          if (!pick) return 0
+          const rank = options.findIndex((o) => o.asset === pick.asset && o.target === pick.target)
+          return Math.max(0, rank)
+        })
         updateList()
         activeLine()
       }

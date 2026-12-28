@@ -60,13 +60,80 @@ extension Circuit {
         try await paint()
         try await pointer(CGPoint(x: 0.15, y: 0.45), CGPoint(x: 0.7015, y: 0.45), surface: ".l-image")
         let drag = try await js("return !!$('.l-reply.bad')?.textContent.includes('Zone voisine.')") as? Bool
+        try await run(
+            """
+            await Studio.dispatch('play')
+            await setDocument({...guide,steps:[{...current(),trap:null,drop:{x:.2002,y:.4,w:.10,h:.10}}]})
+            await Studio.dispatch('play')
+            """)
+        try await paint()
+        let repeatedStart = try await js(
+            """
+            ExerciseTest.tap(.199,.45)
+            ExerciseTest.tap(.199,.45)
+            return !!$('.l-image.armed') && !$('.l-target.correct')
+            """) as? Bool
+        try await run("await Studio.dispatch('play');await Studio.dispatch('play')")
+        try await paint()
+        try await pointer(CGPoint(x: 0.15, y: 0.45), CGPoint(x: 0.199, y: 0.45), surface: ".l-image")
+        let sameZone = try await js("return !!$('.l-reply.bad') && !$('.l-target.correct')") as? Bool
+        try await run("ExerciseTest.click('[data-r=practice]')")
+        try await paint()
+        let hidden = try await js("return $('.l-image .l-target').tabIndex < 0 && !!$('[data-r=show]')") as? Bool
+        try await run("ExerciseTest.click('[data-r=show]')")
+        let visible = try await js("return $('.l-image .l-target.revealed')?.tabIndex === 0") as? Bool
         try await run("await Studio.dispatch('play');await loadExample()")
+        let exactFrame = try await js(
+            """
+            const [file]=await call('exerciseMovie')
+            const picking=chooseFrames(file,{duration:20,samples:80,frames:[
+              {time:6.46,primary:false,thumb:guide.assets.start.data}
+            ]})
+            ExerciseTest.fill('#seek','6.50')
+            await ExerciseTest.until(()=>!$('#keep').disabled)
+            const stamp=$('#clock').textContent
+            ExerciseTest.click('#keep')
+            ExerciseTest.click('#use-selected')
+            const frames=await picking
+            return stamp==='00:06,50' && frames.length===1 && frames[0].time===6.5
+            """) as? Bool
+        let choice = try await js(
+            """
+            const edit=Studio.dispatch('script')
+            ExerciseTest.fill('#lines','Photos\\nTester')
+            await ExerciseTest.until(()=>!$('#apply-lines').disabled && $$('.matched').length===2)
+            ExerciseTest.click('[data-row="1"]')
+            ExerciseTest.click('#alt-next')
+            const capture=()=>[$('#line-preview img').src,$('#line-preview b').style.cssText]
+            const [image,box]=capture()
+            ExerciseTest.fill('#lines','Caméra bloquée\\nTester')
+            await ExerciseTest.until(()=>!$('#apply-lines').disabled)
+            ExerciseTest.click('[data-row="1"]')
+            const [after,rect]=capture()
+            closeDialog()
+            await edit
+            return image===after && box===rect
+            """) as? Bool
+        let absent = out.appendingPathComponent(UUID().uuidString).appendingPathComponent("sortie.html")
+        app.bridge.chooseDestination = { _, _ in absent }
+        let failedWrite = try await js(
+            """
+            try { await ExerciseTest.exportAs('html'); return false }
+            catch { return !!$('#toast.error:not([hidden])') }
+            """) as? Bool
         let cases = [
             (mask, "Réouverture du même fichier après enregistrement du masque"),
             (editing, "Une saisie pendant l’écriture reste signalée comme non enregistrée"),
             (undo, "Annuler cette saisie retrouve la version sur le disque"),
             (taps, "Une fausse piste voisine de l’arrivée reste une erreur en deux clics"),
             (drag, "Une fausse piste voisine de l’arrivée reste une erreur en glissant"),
+            (repeatedStart, "Deux clics au départ ne valident pas une arrivée voisine"),
+            (sameZone, "Relâcher dans le départ ne valide pas une arrivée voisine"),
+            (hidden, "La tabulation ne dévoile pas le repère sans indice"),
+            (visible, "Une fois l’indice demandé, la cible redevient accessible au clavier"),
+            (exactFrame, "La sélection manuelle garde l’instant affiché au changement d’écran"),
+            (choice, "La correction d’une consigne préserve la cible choisie à la ligne suivante"),
+            (failedWrite, "Le contrôle d’export refuse une écriture en échec"),
         ]
         for (ok, label) in cases {
             print((ok == true ? "OK · " : "ÉCHEC · ") + label)
