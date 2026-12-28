@@ -52,7 +52,7 @@ jobs:
       - name: Tester les gestes et construire l’application
         run: |
           make test app
-          lipo -verify_arch "$(uname -m)" .build/Recette.app/Contents/MacOS/Declic
+          lipo .build/Recette.app/Contents/MacOS/Declic -verify_arch "$(uname -m)"
 
       - name: Contrôler les fichiers autonomes et le contenu de l’application
         run: node Tests/distribution.mjs

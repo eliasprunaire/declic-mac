@@ -10,7 +10,7 @@ WEB := $(wildcard Web/*) Assets/exercice.mjs Tools/assemble.mjs
 
 .PHONY: app test unit integration lint verify
 app: .build/signed
-	lipo -verify_arch arm64 "$(APP)/MacOS/Declic"
+	lipo "$(APP)/MacOS/Declic" -verify_arch arm64
 	codesign --verify --deep --strict --verbose=2 ".build/Déclic.app"
 	plutil -lint "$(APP)/Info.plist"
 
