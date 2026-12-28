@@ -1,0 +1,10 @@
+.build/
+.DS_Store
+
+# Un projet contient les images avant masquage et le texte reconnu.
+*.[dD][eE][cC][lL][iI][cC]
+
+# Le film de démonstration est dessiné à la compilation.
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM]4[vV]

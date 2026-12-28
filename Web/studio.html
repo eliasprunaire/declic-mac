@@ -1,0 +1,125 @@
+<div id="atelier" class="atelier">
+  <header id="top">
+    <button class="brand" data-do="menu" title="Menu de Déclic" aria-label="Menu de Déclic">
+      <i data-logo></i>Déclic<i data-ico="down" data-size="14"></i>
+    </button>
+    <div class="v-line"></div>
+    <button id="title" class="project-name" data-do="title" title="Nom et signature du guide">
+      <span></span><i data-ico="edit" data-size="14"></i>
+    </button>
+    <span id="example-tag">Exemple</span>
+    <div class="spacer"></div>
+    <button class="tool wide" data-do="new" title="Nouveau guide (⌘N)"><i data-ico="add"></i>Nouveau</button>
+    <button
+      class="tool solo"
+      data-do="save"
+      title="Enregistrer le projet (⌘S)"
+      aria-label="Enregistrer le projet"
+    >
+      <i data-ico="save"></i>
+    </button>
+    <span class="v-line"></span>
+    <button id="play" class="outline" data-do="play" title="Essayer le guide (⌘ Entrée)">
+      <i data-ico="play" data-size="16"></i>Essayer
+    </button>
+    <button id="export" class="primary" data-do="export" title="Exporter le guide (⌘E)">
+      <i data-ico="export"></i>Exporter
+    </button>
+  </header>
+  <div id="work">
+    <main id="stage">
+      <div class="toolbar">
+        <div class="tool-group">
+          <button data-do="undo" aria-label="Annuler" title="Annuler (⌘Z)"><i data-ico="undo"></i></button>
+          <button data-do="redo" aria-label="Rétablir" title="Rétablir (⇧⌘Z)"><i data-ico="redo"></i></button>
+        </div>
+        <div class="tool-group modes" role="group" aria-label="Outils">
+          <button data-mode="target" title="Placer la cible (C)"><i data-ico="pointer"></i>Cible</button>
+          <button data-mode="trap" title="Expliquer un autre clic (F)">
+            <i data-ico="message"></i>Fausse piste
+          </button>
+          <button data-mode="mask" title="Masquer une zone (M)"><i data-ico="hide"></i>Masquer</button>
+        </div>
+        <div class="tool-group">
+          <button
+            data-do="search"
+            aria-label="Rechercher dans les images"
+            title="Rechercher dans les images (⌘F)"
+          >
+            <i data-ico="search"></i>
+          </button>
+          <button
+            data-do="fit"
+            aria-label="Ajuster ou agrandir l’image"
+            title="Ajuster ou agrandir l’image (Z)"
+          >
+            <i data-ico="fit"></i>
+          </button>
+        </div>
+      </div>
+      <section id="surface" aria-label="Montage de l’étape">
+        <div
+          id="drawing"
+          tabindex="0"
+          role="group"
+          aria-label="Image à annoter. Recherchez un texte avec Commande F ou utilisez les flèches pour déplacer la zone active."
+        >
+          <img id="image" alt="Capture de l’étape" draggable="false" />
+          <div id="marks"></div>
+          <div id="snap" hidden></div>
+          <div id="sketch" hidden></div>
+        </div>
+        <div id="empty" hidden>
+          <div class="empty-graphic">
+            <i data-ico="picture" data-size="50"></i><i data-ico="pointer" data-size="44"></i>
+          </div>
+          <h1>Montrez le premier geste.</h1>
+          <p>Déposez une vidéo ou des captures ici.<br />Vous pouvez aussi coller une image avec ⌘V.</p>
+          <button class="primary" data-do="import"><i data-ico="add"></i>Choisir des fichiers</button>
+          <button class="quiet" data-do="movieDemo">Essayer la vidéo de démonstration</button>
+        </div>
+      </section>
+      <div class="stage-foot">
+        <div class="origin"></div>
+        <div class="stage-note"></div>
+        <div class="magnification">
+          <button data-do="zoomOut" aria-label="Éloigner"><i data-ico="minus" data-size="15"></i></button>
+          <button id="scale" data-do="fit" title="Ajuster à la fenêtre">100 %</button>
+          <button data-do="zoomIn" aria-label="Rapprocher"><i data-ico="add" data-size="15"></i></button>
+        </div>
+      </div>
+    </main>
+    <aside id="inspector">
+      <div id="inspector-content"></div>
+      <div class="foot-aside">
+        <button data-do="help" class="tool" title="Prise en main et raccourcis (?)">
+          <i data-ico="help" data-size="16"></i>Prise en main
+        </button>
+        <span class="local"><i data-ico="lock" data-size="13"></i>Sur ce Mac</span>
+      </div>
+    </aside>
+    <section id="timeline">
+      <div class="film-head">
+        <strong>Étapes <span id="nb"></span></strong>
+        <div class="spacer"></div>
+        <button class="tool" id="script" data-do="script" title="Créer des étapes à partir d’un texte (⇧⌘T)">
+          <i data-ico="type" data-size="17"></i>Depuis un texte
+        </button>
+        <button class="tool" id="chain" data-do="chain" title="Après chaque cible, passer à l’étape suivante">
+          <i data-ico="skip" data-size="16"></i>Enchaîner
+        </button>
+        <button class="tool" data-do="import" title="Importer des captures ou une vidéo (⌘I)">
+          <i data-ico="add" data-size="17"></i>Importer
+        </button>
+      </div>
+      <div id="track" role="list" aria-label="Ordre des étapes"></div>
+    </section>
+  </div>
+</div>
+<div id="popup" hidden></div>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="drop" hidden>
+  <div><i data-ico="load" data-size="44"></i>Déposez vos fichiers ici</div>
+</div>
+<div id="player" hidden></div>
