@@ -59,7 +59,7 @@ La ligne **Microphone** illustre la fonction **Fausse piste**. Vous anticipez un
 
 Seule la personne qui prépare le guide a besoin de Déclic. L’application traite les images sur le Mac, sans compte ni autorisation d’enregistrer l’écran.
 
-Pour compiler Déclic, il faut un **Mac avec puce Apple sous macOS 14 ou ultérieur**, les outils de développement d’Apple et Node.js.
+Pour utiliser Déclic, il faut un **Mac avec puce Apple sous macOS 14 ou ultérieur**. La compilation nécessite les outils de développement d’Apple et Node.js.
 
 [Téléchargez les sources](https://github.com/eliasprunaire/declic-mac/archive/refs/heads/main.zip) et décompressez-les. Ouvrez un terminal dans le dossier du [Makefile](Makefile). Gardez votre session graphique ouverte pendant la création du tutoriel.
 
