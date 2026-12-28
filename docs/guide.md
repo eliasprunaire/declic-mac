@@ -32,7 +32,7 @@ Pour une vidéo, arrêtez-vous à l’instant où le bouton est visible, juste a
 
 ## 2. Placer les cibles
 
-Choisissez **Depuis un texte** au-dessus des vignettes, puis **Exemple Luciole**. Vous pouvez aussi coller ces quatre lignes.
+Choisissez **Depuis un texte** au-dessus des vignettes. Si **Exemple Luciole** apparaît, cliquez dessus. Sinon, collez ces quatre lignes.
 
 ```text
 Sur la ligne Caméra, cliquez sur « Tester ».
@@ -54,7 +54,13 @@ Si le bouton indique **Ajouter 4 étapes**, Déclic gardera les étapes actuelle
 
 Reprenez le libellé visible à l’écran entre guillemets. Si plusieurs boutons portent le même nom, précisez la ligne dans la phrase, en dehors des guillemets.
 
-Déclic attend une correspondance pour chaque ligne. Retirez la ligne introuvable de la liste avant de valider les autres. Si vous avez besoin de garder son image, cochez l’option de conservation. De retour au montage, sélectionnez cette image, écrivez la consigne et tracez la cible à la main.
+Déclic attend une correspondance pour chaque ligne. Si seul « Caméra bloquée » reste introuvable, vous pouvez terminer à la main.
+
+1. Retirez la quatrième ligne du texte. Cochez **Conserver les 3 étapes actuelles**, puis cliquez sur **Ajouter 3 étapes**. Les trois images d’origine précèdent les trois nouvelles étapes.
+2. Sélectionnez la troisième vignette d’origine. Saisissez la quatrième consigne et tracez la cible autour de **Caméra bloquée**. Faites glisser cette vignette à la fin.
+3. Pour chacune des deux vignettes restées vides au début, choisissez **Options de l’étape → Retirer de la séquence**. Vérifiez qu’il reste quatre étapes dans l’ordre des consignes.
+
+Si aucune ligne ne correspond, cliquez sur **Annuler**. Dupliquez la deuxième vignette avec **⌘D**, puis [placez les quatre cibles à la main](#monter-à-la-main).
 
 </details>
 
@@ -70,8 +76,10 @@ Choisissez **Fausse piste** et tracez un rectangle autour du bouton **Tester** d
 
 Cliquez sur **Terminé**, puis sur **Essayer**. Choisissez volontairement le microphone. Après la correction, cliquez sur **Tester** en face de la caméra et terminez les quatre étapes. Le bilan permet de reprendre les gestes qui ont demandé de l’aide ou plusieurs essais.
 
+Cliquez sur **Fermer** en haut à droite du lecteur pour revenir au montage. Enregistrez votre guide avec **⌘S**.
+
 > [!NOTE]
-> Votre guide comporte quatre étapes. L’exemple fourni en compte cinq, car il demande aussi d’identifier l’application qui réclame l’accès. Pour le retrouver plus tard, enregistrez votre version avec **⌘S** puis choisissez **Aide → Reprendre l’exercice Luciole**.
+> Votre guide comporte quatre étapes. L’exemple fourni en compte cinq, car il demande aussi d’identifier l’application qui réclame l’accès. Vous pouvez le retrouver dans **Aide → Reprendre l’exercice Luciole**.
 
 ## Monter à la main
 
