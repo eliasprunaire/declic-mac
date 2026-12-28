@@ -13,10 +13,23 @@ concurrency:
 
 jobs:
   verification:
-    name: Tests et application macOS
-    runs-on: macos-26-intel
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Tests et application macOS
+            runner: macos-26-intel
+            arch: x86_64
+          - name: Tests et application macOS sur Apple Silicon
+            runner: macos-15
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 9
     steps:
+      - name: Vérifier l’architecture native
+        run: test "$(uname -m)" = "${{ matrix.arch }}"
+
       - name: Lire les sources
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -37,7 +50,9 @@ jobs:
           git check-ignore -q --no-index source/film.m4v
 
       - name: Tester les gestes et construire l’application
-        run: make test app
+        run: |
+          make test app
+          lipo -verify_arch "$(uname -m)" .build/Recette.app/Contents/MacOS/Declic
 
       - name: Contrôler les fichiers autonomes et le contenu de l’application
         run: node Tests/distribution.mjs

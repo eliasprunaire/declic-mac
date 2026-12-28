@@ -123,13 +123,21 @@ final class Circuit {
         // Un fichier d’une exécution antérieure ne doit jamais pouvoir valider cet export.
         let folder = out.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
-        app.bridge.chooseDestination = { panel, _ in
-            let ext = (panel.nameFieldStringValue as NSString).pathExtension
+        let destination = app.bridge.chooseDestination
+        defer { app.bridge.chooseDestination = destination }
+        var proposedNames = [String]()
+        app.bridge.chooseDestination = { name, _ in
+            proposedNames.append(name)
+            let ext = (name as NSString).pathExtension
             guard ["pdf", "declic", "html"].contains(ext) else { return nil }
             return folder.appendingPathComponent("Luciole." + ext)
         }
         try await run(
             "await Studio.dispatch('saveAs');await ExerciseTest.exportAs('html');await ExerciseTest.exportAs('pdf')")
+        let expected = ["declic", "html", "pdf"].map { "Refuser l’accès à la caméra." + $0 }
+        guard proposedNames == expected else { throw Failure("Noms proposés pour les trois enregistrements incorrects.") }
+        checks += 1
+        print("OK · Les trois noms proposés conservent le titre et la bonne extension")
         try await check(
             "!isExample&&!dirty&&$('#example-tag').hidden", "Une copie enregistrée devient un projet personnel")
         let html = folder.appendingPathComponent("Luciole.html")

@@ -11,7 +11,15 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     private var active: Task<Any?, Error>?
     private var projectURL: URL?
     private var generation = 0
-    var chooseDestination: (NSSavePanel, NSWindow) async -> URL? = { panel, window in
+    var chooseDestination: (String, NSWindow) async -> URL? = { proposedName, window in
+        let format = (proposedName as NSString).pathExtension
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = proposedName
+        panel.allowedContentTypes = [UTType(filenameExtension: format) ?? .data]
+        panel.canCreateDirectories = true
+        panel.isExtensionHidden = false
+        panel.prompt = format == "declic" ? "Enregistrer" : "Exporter"
+        panel.title = format == "declic" ? "Projet modifiable" : "Guide à transmettre"
         guard await panel.beginSheetModal(for: window) == .OK else { return nil }
         return panel.url
     }
@@ -51,16 +59,10 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         if format == "declic", body["as"] as? Bool != true, let projectURL {
             file = projectURL
         } else {
-            let panel = NSSavePanel()
             let safe = title.components(separatedBy: CharacterSet(charactersIn: "/:\n\r\0")).joined(separator: " ")
                 .trimmingCharacters(in: CharacterSet(charactersIn: " .\t"))
-            panel.nameFieldStringValue = (safe.isEmpty ? "Mon guide" : String(safe.prefix(90))) + "." + format
-            panel.allowedContentTypes = [UTType(filenameExtension: format) ?? .data]
-            panel.canCreateDirectories = true
-            panel.isExtensionHidden = false
-            panel.prompt = format == "declic" ? "Enregistrer" : "Exporter"
-            panel.title = format == "declic" ? "Projet modifiable" : "Guide à transmettre"
-            guard let url = await chooseDestination(panel, window) else { return nil }
+            let proposedName = (safe.isEmpty ? "Mon guide" : String(safe.prefix(90))) + "." + format
+            guard let url = await chooseDestination(proposedName, window) else { return nil }
             file = url
         }
         let bytes = try await Task.detached(priority: .userInitiated) {
