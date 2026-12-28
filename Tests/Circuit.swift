@@ -73,8 +73,31 @@ final class Circuit {
             $('#detail img')?.naturalWidth===1920 && $('#detail img').src===$('#image').src &&
             $('#detail .crop-frame').clientWidth>55 &&
             Math.abs($('#detail .crop-frame').getBoundingClientRect().left+$('#detail .crop-frame').clientWidth/2-
-              $('#detail').getBoundingClientRect().left-$('#detail').clientWidth/2)<2
+              $('#detail').getBoundingClientRect().left-$('#detail').clientWidth/2)<2 &&
+            Math.abs($('#detail .crop-frame').getBoundingClientRect().top+$('#detail .crop-frame').clientHeight/2-
+              $('#detail').getBoundingClientRect().top-$('#detail').clientHeight/2)<2
             """, label)
+    }
+
+    private func checkDetailDuringResize() async throws {
+        try await check(
+            """
+            (() => {
+              const panel = $('#detail')
+              const previous = panel.style.cssText
+              try {
+                // Mesurer avant que WebKit appelle ResizeObserver.
+                panel.style.width = (panel.clientWidth - 5) + 'px'
+                panel.style.height = (panel.clientHeight + 4) + 'px'
+                const bounds = panel.getBoundingClientRect()
+                const target = $('.crop-frame', panel).getBoundingClientRect()
+                return Math.abs(target.left + target.width / 2 - bounds.left - bounds.width / 2) < 2 &&
+                  Math.abs(target.top + target.height / 2 - bounds.top - bounds.height / 2) < 2
+              } finally {
+                panel.style.cssText = previous
+              }
+            })()
+            """, "La cible reste centrée pendant le redimensionnement du panneau")
     }
 
     func editor() async throws {
@@ -318,6 +341,7 @@ final class Circuit {
         try await run("await initialized")
         try await paint()
         try await checkFirstDetail("Le premier détail est décodé et centré avant tout changement d’étape")
+        try await checkDetailDuringResize()
         try await snapshot("ouverture")
         try await regressions()
         try await volume()

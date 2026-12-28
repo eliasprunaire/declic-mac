@@ -272,23 +272,29 @@ function showCrop() {
   )
   const w = source.w * scale,
     h = source.h * scale
-  const x = W / 2 - cx * scale,
-    y = H / 2 - cy * scale
   if (!preview.firstElementChild) {
     preview.innerHTML = '<span class="crop-image"><img alt="" draggable="false"><span></span></span>'
     $('img', preview).src = source.data
   }
   const layer = preview.firstElementChild
-  Object.assign(layer.style, { width: w + 'px', height: h + 'px', left: x + 'px', top: y + 'px' })
+  // Le centre suit le panneau dès la mise en page, avant le prochain calcul du zoom.
+  Object.assign(layer.style, {
+    width: w + 'px',
+    height: h + 'px',
+    left: `calc(50% - ${cx * scale}px)`,
+    top: `calc(50% - ${cy * scale}px)`
+  })
   layer.lastElementChild.innerHTML =
     `<b class="crop-frame ${mode}" style="${pos(b)}"></b>` +
     s.masks.map((r) => `<i class="crop-mask" style="${pos(r)}"></i>`).join('')
 }
+const cropObserver = new ResizeObserver(showCrop)
 function growField(t) {
   t.style.height = 'auto'
   t.style.height = t.scrollHeight + 2 + 'px'
 }
 function drawInspector() {
+  cropObserver.disconnect()
   const s = current(),
     root = $('#inspector-content')
   if (!s) {
@@ -359,6 +365,8 @@ function drawInspector() {
   root.scrollTop = 0
   $$('.write-step textarea').forEach(growField)
   showCrop()
+  const preview = $('#detail', root)
+  if (preview) cropObserver.observe(preview)
 }
 const thumbCache = new WeakMap()
 async function reduced(image) {
@@ -1156,7 +1164,6 @@ function interactions() {
   )
   new ResizeObserver(() => {
     layout()
-    showCrop()
     $$('.write-step textarea').forEach(growField)
   }).observe(stage)
   document.addEventListener('keydown', (e) => {
